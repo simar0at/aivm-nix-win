@@ -23,14 +23,28 @@ in
 
     onCalendar = lib.mkOption {
       type = lib.types.str;
-      default = "daily";
+      default = "*-*-* *:0/10:00";
       description = "systemd OnCalendar expression for the backup timer.";
     };
 
     keep = lib.mkOption {
       type = lib.types.int;
-      default = 7;
-      description = "Number of archives to keep; older ones are deleted.";
+      default = 6;
+      description = ''
+        Number of timestamped archives to keep in destination; older ones are
+        deleted. Does not apply to the day-of-week copies.
+      '';
+    };
+
+    dayOfWeekMirror = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Also copy the newest archive to ${cfg.destination}/<weekday>/,
+        replacing the archive that was there. This keeps one archive per day of
+        the week, independent of keep, and costs one extra full write to the
+        share per run.
+      '';
     };
 
     exclude = lib.mkOption {
@@ -65,26 +79,40 @@ in
           exit 0
         fi
         mkdir -p "$dest"
+        name="home-$(date +%Y%m%d-%H%M%S).tar.zst"
         tmp=$(mktemp --suffix=.tar.zst /var/tmp/home-backup.XXXXXX)
         trap 'rm -f "$tmp"' EXIT
         tar --zstd -cf "$tmp" ${excludes} -C /home ${user}
-        mv -f "$tmp" "$dest/home-$(date +%Y%m%d-%H%M%S).tar.zst"
+        mv -f "$tmp" "$dest/$name"
         trap - EXIT
         # keep the newest ${toString cfg.keep} archives
         { ls -1t "$dest"/home-*.tar.zst 2>/dev/null || true; } \
           | tail -n +${toString (cfg.keep + 1)} | xargs -r rm -f --
+        ${lib.optionalString cfg.dayOfWeekMirror ''
+        # Mirror the archive into the folder of the current weekday, replacing
+        # the archive that was there. Written under a temporary name first, so a
+        # interrupted run never leaves a truncated archive as the only copy of
+        # that weekday. The dot prefix keeps it out of the glob above.
+        dow=$(LC_ALL=C date +%A | tr '[:upper:]' '[:lower:]')
+        slot="$dest/$dow"
+        mkdir -p "$slot"
+        cp -f "$dest/$name" "$slot/.home.tmp.tar.zst"
+        mv -f "$slot/.home.tmp.tar.zst" "$slot/$name"
+        find "$slot" -maxdepth 1 -name 'home-*.tar.zst' ! -name "$name" -delete
+        ''}
       '';
     };
 
     # Persistent = true catches up after the VM was off at the scheduled time,
-    # which is the normal case: WSL only runs while the host uses it.
+    # which is the normal case: WSL only runs while the host uses it. No
+    # RandomizedDelaySec: at a ten minute interval the jitter would be a large
+    # part of the interval, and there is only one machine on this share anyway.
     systemd.timers.home-backup = {
       description = "Run the home folder backup periodically";
       wantedBy = [ "timers.target" ];
       timerConfig = {
         OnCalendar = cfg.onCalendar;
         Persistent = true;
-        RandomizedDelaySec = "15m";
       };
     };
   };
