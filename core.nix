@@ -48,9 +48,12 @@ in
     gst_all_1.gst-plugins-base.out
     gst_all_1.gstreamer.out
     gtk3.out
+    gtk4.out
     harfbuzz.out
     harfbuzzFull.out
+    hyphen.out
     icu74.out
+    kdePackages.wayland.out
     lcms.out
     libavif.out
     libbacktrace.out
@@ -62,8 +65,10 @@ in
     libgpg-error.out
     libjpeg8.out
     libopus.out
+    libmanette.out
     libpng.out
     libsoup_3.out
+    libtasn1.out
     libwebp.out
     libx11.out
     libxcb.out
