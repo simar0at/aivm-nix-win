@@ -44,6 +44,7 @@ in
     flite.lib
     fontconfig.lib
     freetype.out
+    gdk-pixbuf.out
     glib.out
     gst_all_1.gst-plugins-bad.out
     gst_all_1.gst-plugins-base.out
@@ -76,11 +77,14 @@ in
     libx11.out
     libxcb.out
     libxcomposite.out
+    libxcursor.out
     libxdamage.out
     libxfixes.out
+    libxi.out
     libxkbcommon.out
     libxml2_13.out
     libxrandr.out
+    libxrender.out
     libxslt.out
     nspr.out
     nss.out
