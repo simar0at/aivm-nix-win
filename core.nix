@@ -46,6 +46,7 @@ in
     freetype.out
     gdk-pixbuf.out
     glib.out
+    graphene.out
     gst_all_1.gst-plugins-bad.out
     gst_all_1.gst-plugins-base.out
     gst_all_1.gstreamer.out
@@ -71,6 +72,7 @@ in
     libmanette.out
     libnghttp2.lib
     libpng.out
+    libsecret.out
     libsoup_3.out
     libtasn1.out
     libwebp.out
@@ -91,6 +93,7 @@ in
     pango.out
     sqlite.out
     systemd.out
+    vulkan-loader.out
     xorg_sys_opengl.out
     zlib.out
   ];
