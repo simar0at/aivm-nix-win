@@ -23,6 +23,7 @@ in
     python3
     htop
     uv
+    pnpm
     nodejs
     distrobox
     nix-alien-pkgs.nix-alien
