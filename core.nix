@@ -67,6 +67,7 @@ in
     libpsl.out
     libopus.out
     libmanette.out
+    libnghttp2.lib
     libpng.out
     libsoup_3.out
     libtasn1.out
