@@ -64,6 +64,7 @@ in
     libgcrypt.lib
     libgpg-error.out
     libjpeg8.out
+    libpsl.out
     libopus.out
     libmanette.out
     libpng.out
