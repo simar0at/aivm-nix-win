@@ -34,7 +34,53 @@ in
   
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
+    alsa-lib.out
+    at-spi2-atk.out
+    cairo.out
+    cups.lib
+    dbus.lib
+    enchant.out
+    flite.lib
+    fontconfig.lib
+    freetype.out
+    glib.out
+    gst_all_1.gst-plugins-bad.out
+    gst_all_1.gst-plugins-base.out
+    gst_all_1.gstreamer.out
+    gtk3.out
+    harfbuzz.out
+    harfbuzzFull.out
+    icu74.out
+    lcms.out
+    libavif.out
+    libbacktrace.out
+    libepoxy.out
+    libevent.out
     libgcc.lib
+    libgbm.out
+    libgcrypt.lib
+    libgpg-error.out
+    libjpeg8.out
+    libopus.out
+    libpng.out
+    libsoup_3.out
+    libwebp.out
+    libx11.out
+    libxcb.out
+    libxcomposite.out
+    libxdamage.out
+    libxfixes.out
+    libxkbcommon.out
+    libxml2_13.out
+    libxrandr.out
+    libxslt.out
+    nspr.out
+    nss.out
+    pango.out
+    sqlite.out
+    systemd.out
+    xorg_sys_opengl.out
+    zlib.out
   ];
 }
 
