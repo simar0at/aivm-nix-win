@@ -11,9 +11,12 @@
     ./user-separation.nix
     ./login-win-win-ai-lab.nix
     ./home-backup.nix
+    ./gcm-browser-auth.nix
   ];
 
   homeBackup.enable = true;
+
+  gcmBrowserAuth.enable = true;
 
   wsl.enable = true;
 
