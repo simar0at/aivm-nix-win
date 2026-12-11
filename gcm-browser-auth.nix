@@ -78,6 +78,16 @@ in
         code as a fallback when the redirect cannot be delivered.
       '';
     };
+    
+    cacheOptions = lib.mkOption {
+      type = lib.types.str;
+      default = "--timeout 10";
+      description = ''
+        Options passed to git's in-memory credential cache
+        (credential.cacheOptions), e.g. "--timeout 10" for 10 seconds.
+        Git's own default is 900.
+      '';
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -88,6 +98,7 @@ in
     # one, so remove any hand-written helper there after rebuilding.
     programs.git.config.credential = {
       helper = "${wrapper}";
+      cacheOptions = cfg.cacheOptions;
       credentialStore = cfg.credentialStore;
       gitHubAuthModes = cfg.authModes;
       gitLabAuthModes = cfg.authModes;
