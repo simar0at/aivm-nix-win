@@ -28,7 +28,7 @@ in
 {
   wsl.defaultUser = user;
 
-  wsl.wslConf.interop.enabled = false;
+  wsl.wslConf.interop.enabled = true;
   wsl.wslConf.interop.appendWindowsPath = false;
   wsl.interop.register = false;
   wsl.interop.includePath = false;
